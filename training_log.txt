@@ -1,0 +1,111 @@
+
+======================================================================
+VERİ ÖN İŞLEME
+======================================================================
+Modele giren sütunlar: Temperature, Vibration, Pressure, Motor_RPM, Current, Working_Hours
+Model dışında bırakılanlar:
+  - Record_ID: Yalnızca sıra numarası, makinenin durumu hakkında bilgi taşımaz.
+  - Machine_ID: Kimlik bilgisi; model makineyi ezberlememeli, davranışı öğrenmeli.
+  - Is_Anomaly: Etiket. Girdi olursa cevap sızar; sadece ayırma ve ölçümde kullanılır.
+  - Maintenance_Note: Serbest metin; arızayı ele verebilir (veri sızıntısı), sensör değil.
+  - Archived_Task: Başka projelerin görev metinleri, mevcut problemle ilgisiz.
+Eğitim girdisi X: (1050, 6) | Eğitim hedefi y: (1050, 6) (y = X)
+Doğrulama girdisi X: (150, 6) | Doğrulama hedefi y: (150, 6) (y = X)
+Test: (450, 6) -> 300 normal + 150 anomali
+
+======================================================================
+MİMARİ
+======================================================================
+Model: "autoencoder"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ encoder_64 (Dense)              │ (None, 64)             │           448 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ encoder_32 (Dense)              │ (None, 32)             │         2,080 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ encoder_16 (Dense)              │ (None, 16)             │           528 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ bottleneck (Dense)              │ (None, 3)              │            51 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ decoder_16 (Dense)              │ (None, 16)             │            64 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ decoder_32 (Dense)              │ (None, 32)             │           544 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ decoder_64 (Dense)              │ (None, 64)             │         2,112 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ cikis (Dense)                   │ (None, 6)              │           390 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 6,217 (24.29 KB)
+ Trainable params: 6,217 (24.29 KB)
+ Non-trainable params: 0 (0.00 B)
+   6 -> 64: 6x64 + 64 = 448
+  64 -> 32: 64x32 + 32 = 2080
+  32 -> 16: 32x16 + 16 = 528
+  16 ->  3: 16x3 + 3 = 51
+   3 -> 16: 3x16 + 16 = 64
+  16 -> 32: 16x32 + 32 = 544
+  32 -> 64: 32x64 + 64 = 2112
+  64 ->  6: 64x6 + 6 = 390
+Elle hesaplanan: 6217 | model.summary(): 6217
+
+======================================================================
+EĞİTİM
+======================================================================
+Model A (MSE): süre=4.74 sn, eğitim kaybı=0.01108, doğrulama kaybı=0.01155, eşik=0.02880
+Model B (MAE): süre=4.53 sn, eğitim kaybı=0.08233, doğrulama kaybı=0.08710, eşik=0.03035
+Model C (Huber): süre=4.55 sn, eğitim kaybı=0.00543, doğrulama kaybı=0.00549, eşik=0.02896
+Huber delta: 0.5
+İterasyon: 33 adım x 20 epoch x 3 model = 1980
+
+======================================================================
+KARŞILAŞTIRMA (results.csv)
+======================================================================
+Model                Model A (MSE)  Model B (MAE)  Model C (Huber)
+Accuracy                   0.95333        0.96222          0.96222
+Precision                  0.87719        0.89820          0.89820
+Recall                     1.00000        1.00000          1.00000
+F1_Score                   0.93458        0.94637          0.94637
+MSE_Test                   1.41270        1.42221          1.40101
+MAE_Test                   0.58106        0.58140          0.58052
+MSE_Test_Normal            0.01175        0.01210          0.01134
+MAE_Test_Normal            0.08426        0.08569          0.08288
+Ortak_Dogrulama_MSE        0.01155        0.01214          0.01099
+Egitim_Kaybi               0.01108        0.08233          0.00543
+Dogrulama_Kaybi            0.01155        0.08710          0.00549
+Egitim_Suresi_sn           4.74197        4.52774          4.54559
+Esik_Degeri                0.02880        0.03035          0.02896
+TN                       279.00000      283.00000        283.00000
+FP                        21.00000       17.00000         17.00000
+FN                         0.00000        0.00000          0.00000
+TP                       150.00000      150.00000        150.00000
+
+Anomali olarak işaretlenme oranı (senaryoya göre):
+                    Model A (MSE)  Model B (MAE)  Model C (Huber)
+Senaryo                                                          
+Asiri_Isinma                1.000          1.000            1.000
+Basinc_Kacagi               1.000          1.000            1.000
+Mekanik_Titresim            1.000          1.000            1.000
+Normal                      0.070          0.057            0.057
+Sensor_Uyumsuzlugu          1.000          1.000            1.000
+
+Eşik değerinin etkisi:
+          Model  Yuzdelik     Esik  Yanlis_Alarm_FP  Kacan_Ariza_FN
+  Model A (MSE)        90 0.023347               34               0
+  Model A (MSE)        95 0.028796               21               0
+  Model A (MSE)        99 0.033456               12               0
+  Model A (MSE)       100 0.041984                4               0
+  Model B (MAE)        90 0.024379               35               0
+  Model B (MAE)        95 0.030351               17               0
+  Model B (MAE)        99 0.035507               11               0
+  Model B (MAE)       100 0.045773                2               0
+Model C (Huber)        90 0.022098               34               0
+Model C (Huber)        95 0.028958               17               0
+Model C (Huber)        99 0.031550               11               0
+Model C (Huber)       100 0.039753                6               0
+
+======================================================================
+EN İYİ MODELİN KAYDEDİLMESİ
+======================================================================
+Seçilen model: Model C (Huber)
+Kaydetme öncesi ve sonrası 450 test tahmini EŞLEŞTİ (en büyük hata farkı: 0.00e+00)

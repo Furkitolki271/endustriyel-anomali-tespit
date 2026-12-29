@@ -1,0 +1,13 @@
+﻿Model,Yuzdelik,Esik,Yanlis_Alarm_FP,Kacan_Ariza_FN
+Model A (MSE),90,0.023347,34,0
+Model A (MSE),95,0.028796,21,0
+Model A (MSE),99,0.033456,12,0
+Model A (MSE),100,0.041984,4,0
+Model B (MAE),90,0.024379,35,0
+Model B (MAE),95,0.030351,17,0
+Model B (MAE),99,0.035507,11,0
+Model B (MAE),100,0.045773,2,0
+Model C (Huber),90,0.022098,34,0
+Model C (Huber),95,0.028958,17,0
+Model C (Huber),99,0.03155,11,0
+Model C (Huber),100,0.039753,6,0

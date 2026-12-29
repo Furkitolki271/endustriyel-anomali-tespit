@@ -1,0 +1,21 @@
+{
+  "model_name": "Model C (Huber)",
+  "model_file": "anomaly_model.keras",
+  "scaler_file": "scaler.joblib",
+  "features": [
+    "Temperature",
+    "Vibration",
+    "Pressure",
+    "Motor_RPM",
+    "Current",
+    "Working_Hours"
+  ],
+  "threshold": 0.028957664966583252,
+  "threshold_percentile": 95,
+  "error_method": "Ölçeklenmiş 6 sensör üzerinde kayıt başına ortalama kare hata (MSE)",
+  "huber_delta": 0.5,
+  "epochs": 20,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "seed": 42
+}

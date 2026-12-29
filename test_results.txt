@@ -1,0 +1,11 @@
+[GEÇTİ] Normal çalışma değerleri: NORMAL (hata=0.0014, eşik=0.0290)
+[GEÇTİ] Aşırı sıcaklık: ANOMALİ (hata=9.8170, eşik=0.0290)
+[GEÇTİ] Yüksek titreşim: ANOMALİ (hata=12.7916, eşik=0.0290)
+[GEÇTİ] Negatif motor devri: Motor_RPM negatif olamaz, gelen değer: -1400
+[GEÇTİ] Eksik sensör bilgisi: Eksik sensör bilgisi: Pressure
+[GEÇTİ] Sayısal alana metin: Temperature sayısal olmalı, gelen değer: 'çok sıcak'
+[GEÇTİ] Tüm sensörler sıfır: Tüm sensör değerleri sıfır: makine kapalı veya sensör bağlantısı kopuk olabilir
+[GEÇTİ] Ek test: kayıt hiç gelmedi: Kayıt, sensör adı -> değer sözlüğü olmalı
+[GEÇTİ] Aynı sensör, farklı kayıt (normal): M-01=NORMAL 0.001362, M-02=NORMAL 0.001362
+[GEÇTİ] Aynı sensör, farklı kayıt (arızalı): M-01=ANOMALİ 9.816951, M-02=ANOMALİ 9.816951
+Sonuç: 10/10 test geçti

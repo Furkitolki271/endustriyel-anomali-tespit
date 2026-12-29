@@ -1,0 +1,9 @@
+seed=1 MSE   ortak doğrulama MSE=0.01012 F1=0.9404 FP=19 FN=0
+seed=1 MAE   ortak doğrulama MSE=0.01095 F1=0.9231 FP=25 FN=0
+seed=1 Huber ortak doğrulama MSE=0.00967 F1=0.9434 FP=18 FN=0
+seed=2 MSE   ortak doğrulama MSE=0.01179 F1=0.9868 FP=4 FN=0
+seed=2 MAE   ortak doğrulama MSE=0.01200 F1=0.9677 FP=10 FN=0
+seed=2 Huber ortak doğrulama MSE=0.01155 F1=0.9709 FP=9 FN=0
+seed=3 MSE   ortak doğrulama MSE=0.01206 F1=0.9375 FP=20 FN=0
+seed=3 MAE   ortak doğrulama MSE=0.01319 F1=0.9585 FP=13 FN=0
+seed=3 Huber ortak doğrulama MSE=0.01190 F1=0.9554 FP=14 FN=0
