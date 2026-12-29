@@ -38,5 +38,8 @@ Verilen görev özetle şuydu: "Ödev raporundaki maddelere göre, arşiv kayıt
 
 ## Öğrencinin kendi kontrolleri ve düzenlemeleri
 
-<!-- TESLİMDEN ÖNCE DOLDUR: Kendin çalıştırıp kontrol ettiğin ve değiştirdiğin şeyleri yaz. -->
-_Henüz doldurulmadı._
+`test_system.py` dosyasını kendi bilgisayarımda çalıştırdım, 10 testin 10'u da geçti. Çıktıda gördüklerim:
+
+- Normal değerlerin hatası 0,0014 ile eşiğin (0,0290) altında kaldı. Aşırı sıcaklık (9,8170) ve yüksek titreşim (12,7916) eşiği çok aştı ve anomali sayıldı.
+- Negatif devir, eksik sensör, metin girişi ve tüm sensörlerin sıfır olması durumlarında program çökmedi, açıklayıcı hata mesajı verdi.
+- Sensörleri aynı, bakım ve arşiv kayıtları farklı olan iki makine aynı sonucu aldı. Bu, metinlerin tahmini etkilemediğini gösteriyor.
